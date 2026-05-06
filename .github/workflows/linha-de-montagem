@@ -1,0 +1,37 @@
+# nome da nossa fábrica de pão de mel
+name: Minha primeira linha de montagem
+
+# Define QUANDO a fábrica deve começar a funcionar
+on:
+  # Sempre que alguém enviar peças novas (push) para o repo
+  push:
+      # A fábrica só funciona se o envio acontecer na linha principal de produção (branch main)
+        branches: [ main ]
+
+# área onde ficam as estações de trabalho na fábrica
+jobs:
+
+  # nome da estação principal da lnha de montagem
+  build-e-teste:
+
+    # define qual máquina/robo será usado na fábrica
+    # aqui estamos usando um computadir Linux Ubuntu criado pelo GitHub
+    runs-on: ubuntu-latest 
+
+    # lista de tarefas que os robôs executarão
+    steps:
+
+    # primeira tarefa:
+    # o robô pega chassi do carro, ou seja, baixa o código-fonte do projeto
+    - name: 1. pegar o chassi de carro (código-fonte)
+
+    # segunda tarefa:
+    # a estação de montagem tenta montar o carro
+    - name: 2. estacão de build (montagem)
+
+    # terceira tarefa:
+    # o setor de qualidade verificada se tudo funciona corretamente
+    - name: 3. estação de teste (controle de qualidade)
+
+    # apenas simula teste automáticos exibindo uma mensagem na tela
+    run: echo "rodando os testes automatizados... Verificando se a porta abre e fecha"
